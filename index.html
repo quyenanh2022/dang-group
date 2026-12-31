@@ -71,6 +71,8 @@ function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.remove
 async function q(p) { const { data, error } = await p; if (error) { console.error(error); toast("Lỗi: " + error.message); throw error; } return data; }
 
 const ST = { planned: ["Đã xếp", ""], approved: ["Đã duyệt", "pri"], posted: ["Đã đăng", "ok"], pending_review: ["Chờ admin group duyệt", "warn"], failed: ["Lỗi", "bad"], skipped: ["Bỏ qua", ""] };
+const BG_OPTS = [["", "Chữ thường"], ["any", "Chữ trên nền màu (màu bất kỳ)"], ["purple", "Nền tím"], ["red", "Nền đỏ"], ["blue", "Nền xanh dương"], ["green", "Nền xanh lá"], ["black", "Nền đen"]];
+const bgName = (v) => (BG_OPTS.find((x) => x[0] === (v || "")) || BG_OPTS[0])[1];
 const tag = (s) => `<span class="tag ${ST[s][1]}">${ST[s][0]}</span>`;
 const S = { me: null, tab: "today", rule: {}, accounts: [], groups: [], posts: [], slots: [], members: [] };
 const accBy = (id) => S.accounts.find((a) => a.id === id) || {}, grpBy = (id) => S.groups.find((g) => g.id === id) || {}, postBy = (id) => S.posts.find((p) => p.id === id) || {};
@@ -148,7 +150,7 @@ function slotText(s) { const p = postBy(s.post_id), o = (p.openers || [])[s.open
 function slotRow(s, withDate) {
   const a = accBy(s.account_id), g = grpBy(s.group_id), p = postBy(s.post_id), done = ["posted", "pending_review", "skipped"].includes(s.status);
   return `<div class="slot" data-id="${s.id}"><div class="t">${withDate ? `<div class="sm mute">${vnDate(DGSched.dayKey(Date.parse(s.at)))}</div>` : ""}${vnTime(s.at)}</div>
-    <div class="b"><div class="row"><b>${esc(g.name || g.url)}</b>${tag(s.status)}${a.mode === "claude" ? '<span class="tag pri">Claude đăng</span>' : ""}</div>
+    <div class="b"><div class="row"><b>${esc(g.name || g.url)}</b>${tag(s.status)}${a.mode === "claude" ? `<span class="tag pri">Claude đăng · ${a.claude_via === "screen" ? "màn hình" : "tiện ích"}</span>` : ""}${p.bg ? `<span class="tag">${esc(bgName(p.bg))}</span>` : ""}</div>
     <div class="sm mute">${esc(a.name)} · ${esc(p.title || "(bài)")}${s.note ? " · " + esc(s.note) : ""}${s.post_url ? ` · <a href="${esc(s.post_url)}" target="_blank" rel="noopener">xem bài</a>` : ""}</div>
     ${!done ? `<div class="clip">${esc(slotText(s))}</div>` : ""}</div>
     <div class="acts">${!done ? `<button class="btn s p" data-open="${s.id}">Mở &amp; copy</button>` : ""}
@@ -237,11 +239,12 @@ async function editPost(p) {
     { k: "title", l: "Tên bài (chỉ để quản lý)", req: 1, full: 1 },
     { k: "openers", l: "Câu mở đầu — mỗi dòng 1 câu, các group sẽ dùng xoay vòng để bài không trùng hệt nhau", t: "area", rows: 4, ph: "Cả nhà ơi, …\nMọi người cho mình hỏi …\nChia sẻ với các bạn …" },
     { k: "body", l: "Nội dung chính", t: "area", rows: 8 },
-    { k: "images", l: "Link ảnh (mỗi dòng 1 link) — khi bấm Mở & copy sẽ mở sẵn ảnh để kéo vào bài", t: "area", rows: 2 }],
+    { k: "images", l: "Link ảnh (mỗi dòng 1 link) — khi bấm Mở & copy sẽ mở sẵn ảnh để kéo vào bài", t: "area", rows: 2 },
+    { k: "bg", l: "Kiểu bài", t: "sel", opts: BG_OPTS, def: "", hint: "Nền màu chỉ dùng được khi bài ngắn (≤ 130 ký tự) và không có ảnh — nếu không, Facebook đăng chữ thường" }],
     p ? Object.assign({}, p, { openers: (p.openers || []).join("\n"), images: (p.images || []).join("\n") }) : {}, { del: !!p });
   if (!o) return;
   if (o.__del) { await q(sb.from("posts").update({ archived: true }).eq("id", p.id)); await q(sb.from("slots").update({ status: "skipped", note: "Bài đã xoá" }).eq("post_id", p.id).in("status", ["planned", "approved"])); return refresh(); }
-  const row = { title: o.title, body: o.body, openers: o.openers.split("\n").map((x) => x.trim()).filter(Boolean), images: o.images.split("\n").map((x) => x.trim()).filter(Boolean) };
+  const row = { title: o.title, body: o.body, bg: o.bg || "", openers: o.openers.split("\n").map((x) => x.trim()).filter(Boolean), images: o.images.split("\n").map((x) => x.trim()).filter(Boolean) };
   if (p) await q(sb.from("posts").update(row).eq("id", p.id)); else await q(sb.from("posts").insert(Object.assign(row, { created_by: S.me.email })));
   toast("Đã lưu"); refresh();
 }
@@ -294,6 +297,9 @@ async function editAcc(a) {
   const o = await form(a ? "Sửa tài khoản" : "Tài khoản Facebook mới", [
     { k: "name", l: "Tên gọi", req: 1, ph: "VD: FB Quyền Anh" }, { k: "chrome_profile", l: "Tên profile Chrome", ph: "Đúng tên profile trong Chrome", hint: "Profile này đã đăng nhập Facebook sẵn" },
     { k: "mode", l: "Cách đăng", t: "sel", opts: [["manual", "Tự đăng (bấm Mở & copy)"], ["claude", "Claude in Chrome đăng hộ"]], def: "manual" },
+    { k: "claude_via", l: "Claude đăng bằng (khi chọn Claude đăng hộ)", t: "sel", opts: [["extension", "Tiện ích Claude in Chrome"], ["screen", "Điều khiển màn hình Mac"]], def: "extension",
+      hint: "Tiện ích: cần cài + đăng nhập tiện ích Claude trong profile này. Màn hình: không cần, nhưng Mac phải mở khoá lúc đăng" },
+    { k: "browser_name", l: "Tên trình duyệt trong tiện ích Claude", ph: "VD: Diệp Thanh", hint: "Tên đặt khi bấm Connect ở tiện ích (chỉ cần cho cách Tiện ích)" },
     { k: "max_per_day", l: "Tối đa group/ngày (trống = theo rule chung)", t: "number" },
     { k: "active", l: "Trạng thái", t: "sel", opts: [["true", "Đang dùng"], ["false", "Tạm dừng"]], def: "true" }, { k: "note", l: "Ghi chú", full: 1 }],
     a ? Object.assign({}, a, { active: String(a.active) }) : {}, { del: !!a });
