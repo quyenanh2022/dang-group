@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng Group · ANZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--card:#fff;--card2:#FBFAF7;--line:#E7E2D9;--ink:#211E19;--mute:#6E685E;--pri:#1877F2;--pri2:#E7F0FD;--ok:#15803D;--okb:#D9F2E1;--warn:#B4690E;--warnb:#F7EBD3;--bad:#C13A2B;--badb:#F7E2DE;--r:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#16150F;--card:#201E17;--card2:#1A1913;--line:#33301F;--ink:#F1EEE4;--mute:#A7A090;--pri:#5AA0FF;--pri2:#16263F;--ok:#5BD08A;--okb:#12301E;--warn:#E0A54A;--warnb:#38290F;--bad:#EC8272;--badb:#3A211C}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--pri)}.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 16px;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}.logo{width:30px;height:30px;border-radius:9px;background:var(--pri);color:#fff;display:grid;place-items:center;font-size:13px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{border:0;background:none;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--mute);white-space:nowrap;font-weight:500}nav button.on{background:var(--pri2);color:var(--pri);font-weight:600}
+.me{font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center;white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grow{flex:1}.mute{color:var(--mute)}.sm{font-size:12px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}.btn:hover{border-color:var(--pri)}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.s{padding:4px 9px;font-size:12px}.btn.d{color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{border:1px solid var(--line);background:var(--card2);border-radius:8px;padding:7px 10px;width:100%}textarea{min-height:90px;resize:vertical}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;margin:16px 0 8px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--line);white-space:nowrap}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.warn{background:var(--warnb);color:var(--warn)}.tag.bad{background:var(--badb);color:var(--bad)}.tag.pri{background:var(--pri2);color:var(--pri)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--mute);font-weight:600}.tw{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.kpi .v{font-size:22px;font-weight:700}
+.slot{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.slot:last-child{border-bottom:0}
+.slot .t{font-weight:700;font-variant-numeric:tabular-nums;min-width:48px}.slot .b{flex:1;min-width:0}.slot .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.clip{white-space:pre-wrap;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;max-height:110px;overflow:auto;margin-top:6px}
+.sub{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}.sub button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;cursor:pointer}.sub button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{padding:16px;max-height:calc(100vh - 40px);overflow:auto}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fg label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}.fg .full{grid-column:1/-1}
+.picks{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px}.pick{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:6px}.pick:hover{background:var(--card2)}.pick input{width:auto}
+#gate{min-height:100vh;display:grid;place-items:center;padding:16px}#gate .card{max-width:380px;width:100%;text-align:center;padding:26px}
+#gsi{display:flex;justify-content:center;margin:12px 0}#gsi:empty{display:none}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:9px;z-index:30;max-width:92vw}
+.day{margin-bottom:14px}.day h3{display:flex;gap:8px;align-items:center}
+@media (max-width:640px){.fg{grid-template-columns:1fr}.slot{flex-wrap:wrap}.slot .acts{width:100%;justify-content:flex-start}.me span{display:none}}
+</style>
+</head>
+<body>
+<div id="gate"><div class="card"><div class="logo" style="margin:0 auto 8px;width:44px;height:44px;font-size:16px">ĐG</div>
+  <h2>Đăng Group</h2><p class="mute" id="gateMsg">Đang tải…</p><div id="gsi"></div>
+  <button class="btn hide" id="altLogin" style="width:100%">Đăng nhập với Google</button></div></div>
+
+<div id="app" class="hide">
+<header><div class="brand"><div class="logo">ĐG</div>Đăng Group</div><nav id="nav"></nav>
+  <div class="me"><span id="meName"></span><button class="btn s" id="outBtn">Thoát</button></div></header>
+<main id="view"></main>
+</div>
+<dialog id="dlg"><form method="dialog" id="dlgF"></form></dialog>
+<div id="toast" class="hide"></div>
+
+<script src="config.js"></script>
+<script src="sched.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+"use strict";
+const C = window.DG_CONFIG, sb = supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const TZ = 7 * 3600e3;
+const vnTime = (iso) => new Date(Date.parse(iso) + TZ).toISOString().slice(11, 16);
+const vnDate = (key) => { const [y, m, d] = key.split("-"); const wd = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][new Date(key + "T12:00:00Z").getUTCDay()]; return `${wd} ${d}/${m}`; };
+const today = () => DGSched.dayKey(Date.now());
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.remove("hide"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add("hide"), 2800); }
+async function q(p) { const { data, error } = await p; if (error) { console.error(error); toast("Lỗi: " + error.message); throw error; } return data; }
+
+const ST = { planned: ["Đã xếp", ""], approved: ["Đã duyệt", "pri"], posted: ["Đã đăng", "ok"], pending_review: ["Chờ admin group duyệt", "warn"], failed: ["Lỗi", "bad"], skipped: ["Bỏ qua", ""] };
+const tag = (s) => `<span class="tag ${ST[s][1]}">${ST[s][0]}</span>`;
+const S = { me: null, tab: "today", rule: {}, accounts: [], groups: [], posts: [], slots: [], members: [] };
+const accBy = (id) => S.accounts.find((a) => a.id === id) || {}, grpBy = (id) => S.groups.find((g) => g.id === id) || {}, postBy = (id) => S.posts.find((p) => p.id === id) || {};
+
+/* ---------------- đăng nhập ---------------- */
+function gate(msg, showLogin) {
+  $("#app").classList.add("hide"); $("#gate").classList.remove("hide"); $("#gateMsg").innerHTML = msg;
+  $("#altLogin").classList.toggle("hide", !showLogin);
+  if (showLogin) gsi();
+}
+function gsi() {
+  const draw = () => {
+    if (!window.google || !google.accounts) return;
+    google.accounts.id.initialize({ client_id: C.GOOGLE_CLIENT_ID, callback: async (r) => {
+      const { error } = await sb.auth.signInWithIdToken({ provider: "google", token: r.credential });
+      if (error) { $("#gateMsg").textContent = "Đăng nhập lỗi: " + error.message; return; } boot(); } });
+    google.accounts.id.renderButton($("#gsi"), { theme: "filled_blue", size: "large", shape: "pill", text: "signin_with", locale: "vi", width: 300 });
+    $("#altLogin").textContent = "Cách khác: đăng nhập qua trang Google"; $("#altLogin").classList.add("btn", "s");
+  };
+  if (window.google && google.accounts) return draw();
+  const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = draw; document.head.appendChild(s);
+}
+$("#altLogin").onclick = async () => { await sb.auth.signOut(); sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } } }); };
+$("#outBtn").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return gate("Đăng nhập bằng Gmail đã được cấp quyền.", true);
+  const me = await q(sb.rpc("whoami"));
+  if (!me || !me.member) return gate(`Gmail <b>${esc(session.user.email)}</b> chưa được cấp quyền. Nhờ admin thêm ở Cài đặt → Thành viên.`, true);
+  S.me = me; $("#gate").classList.add("hide"); $("#app").classList.remove("hide");
+  $("#meName").textContent = (me.name || me.email) + (me.admin ? " · Admin" : "");
+  await loadAll(); go(location.hash.slice(1) || "today");
+}
+async function loadAll() {
+  const from = new Date(Date.now() - 30 * 86400e3).toISOString();
+  const [set, a, g, p, s] = await Promise.all([
+    q(sb.from("settings").select("*").eq("id", 1).maybeSingle()), q(sb.from("accounts").select("*").order("name")),
+    q(sb.from("groups").select("*").order("name")), q(sb.from("posts").select("*").order("created_at", { ascending: false })),
+    q(sb.from("slots").select("*").gte("at", from).order("at"))]);
+  S.rule = (set && set.rule) || {}; S.accounts = a; S.groups = g; S.posts = p; S.slots = s;
+  if (S.me.admin) S.members = await q(sb.from("members").select("*").order("email"));
+}
+
+/* ---------------- điều hướng ---------------- */
+const TABS = [["today", "Hôm nay"], ["plan", "Lịch"], ["posts", "Bài viết"], ["groups", "Tài khoản & Group"], ["set", "Cài đặt"]];
+function go(t) { if (!TABS.some((x) => x[0] === t)) t = "today"; S.tab = t; location.hash = t;
+  $("#nav").innerHTML = TABS.map(([k, v]) => `<button data-t="${k}" class="${k === t ? "on" : ""}">${v}</button>`).join(""); V[t](); }
+$("#nav").onclick = (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.t); };
+async function refresh() { await loadAll(); V[S.tab](); }
+
+/* ---------------- form chung ---------------- */
+function form(title, fields, vals = {}, opt = {}) {
+  return new Promise((res) => {
+    const d = $("#dlg"), f = $("#dlgF");
+    f.innerHTML = `<h2>${esc(title)}</h2>${opt.html || ""}<div class="fg">${fields.map((x) => {
+      const v = vals[x.k] ?? x.def ?? ""; let i;
+      if (x.t === "sel") i = `<select name="${x.k}">${x.opts.map(([a, b]) => `<option value="${esc(a)}" ${String(a) === String(v) ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>`;
+      else if (x.t === "area") i = `<textarea name="${x.k}" ${x.rows ? `style="min-height:${x.rows * 22}px"` : ""} placeholder="${esc(x.ph || "")}">${esc(v)}</textarea>`;
+      else i = `<input name="${x.k}" type="${x.t || "text"}" value="${esc(v)}" placeholder="${esc(x.ph || "")}" ${x.req ? "required" : ""}>`;
+      return `<label class="${x.full || x.t === "area" ? "full" : ""}">${esc(x.l)}${x.req ? " *" : ""}${i}${x.hint ? `<span class="sm">${esc(x.hint)}</span>` : ""}</label>`; }).join("")}</div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end">${opt.del ? '<button class="btn d" value="del" formnovalidate>Xoá</button><span class="grow"></span>' : ""}<button class="btn" value="x" formnovalidate>Huỷ</button><button class="btn p" value="ok">${esc(opt.ok || "Lưu")}</button></div>`;
+    d.onclose = () => { const rv = d.returnValue;
+      if (rv === "del") return res(confirm("Xoá mục này?") ? { __del: 1 } : null);
+      if (rv !== "ok") return res(null);
+      const o = {}; fields.forEach((x) => { let v = f.elements[x.k].value; if (x.t === "number") v = v === "" ? null : Number(v); o[x.k] = v; });
+      if (opt.read) Object.assign(o, opt.read(f)); res(o); };
+    d.returnValue = ""; d.showModal(); if (opt.after) opt.after(f);
+  });
+}
+
+/* ---------------- HÔM NAY ---------------- */
+const V = {};
+function slotText(s) { const p = postBy(s.post_id), o = (p.openers || [])[s.opener] || ""; return (o ? o + "\n\n" : "") + (p.body || ""); }
+function slotRow(s, withDate) {
+  const a = accBy(s.account_id), g = grpBy(s.group_id), p = postBy(s.post_id), done = ["posted", "pending_review", "skipped"].includes(s.status);
+  return `<div class="slot" data-id="${s.id}"><div class="t">${withDate ? `<div class="sm mute">${vnDate(DGSched.dayKey(Date.parse(s.at)))}</div>` : ""}${vnTime(s.at)}</div>
+    <div class="b"><div class="row"><b>${esc(g.name || g.url)}</b>${tag(s.status)}${a.mode === "claude" ? '<span class="tag pri">Claude đăng</span>' : ""}</div>
+    <div class="sm mute">${esc(a.name)} · ${esc(p.title || "(bài)")}${s.note ? " · " + esc(s.note) : ""}${s.post_url ? ` · <a href="${esc(s.post_url)}" target="_blank" rel="noopener">xem bài</a>` : ""}</div>
+    ${!done ? `<div class="clip">${esc(slotText(s))}</div>` : ""}</div>
+    <div class="acts">${!done ? `<button class="btn s p" data-open="${s.id}">Mở &amp; copy</button>` : ""}
+      ${!done ? `<button class="btn s" data-st="posted">Đã đăng</button><button class="btn s" data-st="pending_review">Chờ duyệt</button>` : ""}
+      <button class="btn s" data-more="${s.id}">⋯</button></div></div>`;
+}
+function bindSlots(root) {
+  $$("[data-open]", root).forEach((b) => b.onclick = () => openSlot(S.slots.find((x) => x.id === b.dataset.open)));
+  $$("[data-st]", root).forEach((b) => b.onclick = async () => { const id = b.closest(".slot").dataset.id; await setStatus(id, b.dataset.st); });
+  $$("[data-more]", root).forEach((b) => b.onclick = () => slotMore(S.slots.find((x) => x.id === b.dataset.more)));
+}
+async function setStatus(id, st, extra = {}) { await q(sb.from("slots").update(Object.assign({ status: st }, extra)).eq("id", id)); toast(ST[st][0]); await refresh(); }
+async function openSlot(s) {
+  const a = accBy(s.account_id), g = grpBy(s.group_id), p = postBy(s.post_id);
+  try { await navigator.clipboard.writeText(slotText(s)); toast("Đã copy nội dung — dán (⌘V) vào ô đăng bài"); } catch (e) { toast("Không copy được, hãy bôi đen nội dung để copy"); }
+  const url = a.chrome_profile ? C.CHROME_LAUNCHER + "/open?p=" + encodeURIComponent(a.chrome_profile) + "&u=" + encodeURIComponent(g.url) : g.url;
+  window.open(url, "_blank", "noopener");
+  if ((p.images || []).length) (p.images || []).forEach((u) => window.open(u, "_blank", "noopener"));
+}
+async function slotMore(s) {
+  const o = await form("Cập nhật lượt đăng", [
+    { k: "status", l: "Trạng thái", t: "sel", opts: Object.entries(ST).map(([k, v]) => [k, v[0]]), def: s.status },
+    { k: "at", l: "Giờ đăng (giờ VN)", t: "datetime-local", def: new Date(Date.parse(s.at) + TZ).toISOString().slice(0, 16) },
+    { k: "post_url", l: "Link bài đã đăng", full: 1, def: s.post_url }, { k: "note", l: "Ghi chú", full: 1, def: s.note }], {}, { del: true });
+  if (!o) return;
+  if (o.__del) { await q(sb.from("slots").delete().eq("id", s.id)); return refresh(); }
+  o.at = new Date(Date.parse(o.at + ":00Z") - TZ).toISOString();
+  await q(sb.from("slots").update(o).eq("id", s.id)); toast("Đã lưu"); refresh();
+}
+V.today = () => {
+  const d = today(), list = S.slots.filter((s) => DGSched.dayKey(Date.parse(s.at)) === d);
+  const cnt = (f) => list.filter(f).length, late = list.filter((s) => ["planned", "approved"].includes(s.status) && Date.parse(s.at) < Date.now());
+  const fails = S.slots.filter((s) => s.status === "failed" || ((s.status === "planned" || s.status === "approved") && DGSched.dayKey(Date.parse(s.at)) < d));
+  $("#view").innerHTML = `<div class="kpis">
+    <div class="card kpi"><div class="mute sm">Hôm nay</div><div class="v">${list.length}</div><div class="sm mute">lượt đăng</div></div>
+    <div class="card kpi"><div class="mute sm">Đã đăng</div><div class="v" style="color:var(--ok)">${cnt((s) => s.status === "posted" || s.status === "pending_review")}</div></div>
+    <div class="card kpi"><div class="mute sm">Đến giờ chưa đăng</div><div class="v" style="color:${late.length ? "var(--warn)" : ""}">${late.length}</div></div>
+    <div class="card kpi"><div class="mute sm">Lỗi / sót</div><div class="v" style="color:${fails.length ? "var(--bad)" : ""}">${fails.length}</div>${fails.length ? '<button class="btn s" id="resched" style="margin-top:4px">Dời sang lịch mới</button>' : ""}</div></div>
+  <div class="card"><div class="row"><h2 class="grow" style="margin:0">Hôm nay · ${vnDate(d)}</h2><button class="btn s" id="rel">↻ Tải lại</button></div>
+  ${list.length ? list.map((s) => slotRow(s)).join("") : '<p class="mute">Hôm nay chưa có lượt đăng. Vào <b>Bài viết</b> → <b>Xếp lịch</b>.</p>'}</div>`;
+  bindSlots($("#view")); $("#rel").onclick = refresh; if ($("#resched")) $("#resched").onclick = () => reschedule(fails);
+};
+async function reschedule(list) {
+  if (!confirm(`Xếp lại ${list.length} lượt bị lỗi/sót vào lịch trống gần nhất theo rule?`)) return;
+  const others = S.slots.filter((s) => !list.includes(s));
+  for (const s of list) {
+    const r = DGSched.plan(S.rule, [grpBy(s.group_id)], accMap(), others, { openers: 1 });
+    if (!r.slots.length) continue;
+    const at = r.slots[0].at; others.push(Object.assign({}, s, { at, status: "planned" }));
+    await q(sb.from("slots").update({ at, status: "planned", note: "Dời lịch" + (s.note ? " · " + s.note : "") }).eq("id", s.id));
+  }
+  toast("Đã dời lịch"); refresh();
+}
+const accMap = () => Object.fromEntries(S.accounts.map((a) => [a.id, a]));
+
+/* ---------------- LỊCH ---------------- */
+V.plan = () => {
+  const f = S.planF || (S.planF = { acc: "", st: "open" });
+  const list = S.slots.filter((s) => DGSched.dayKey(Date.parse(s.at)) >= today() && (!f.acc || s.account_id === f.acc) && (f.st === "all" || !["skipped"].includes(s.status)));
+  const byDay = {}; list.forEach((s) => (byDay[DGSched.dayKey(Date.parse(s.at))] = byDay[DGSched.dayKey(Date.parse(s.at))] || []).push(s));
+  const warn = DGSched.check(S.rule, S.slots.filter((s) => DGSched.dayKey(Date.parse(s.at)) >= today()));
+  $("#view").innerHTML = `<div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Lịch sắp tới</h2>
+    <select id="fAcc" style="max-width:220px"><option value="">Tất cả tài khoản</option>${S.accounts.map((a) => `<option value="${a.id}" ${f.acc === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></div>
+    ${warn.length ? `<div class="card" style="border-color:var(--warn);margin-bottom:12px">⚠️ Lịch đang có ${warn.length} chỗ trái rule (do sửa tay): ${esc(warn.slice(0, 3).join(" · "))}</div>` : ""}
+    ${Object.keys(byDay).sort().map((k) => `<div class="card day"><h3 style="margin-top:0">${vnDate(k)} <span class="tag">${byDay[k].length} lượt</span></h3>${byDay[k].map((s) => slotRow(s)).join("")}</div>`).join("") || '<div class="card mute">Chưa có lịch.</div>'}`;
+  $("#fAcc").onchange = (e) => { f.acc = e.target.value; V.plan(); }; bindSlots($("#view"));
+};
+
+/* ---------------- BÀI VIẾT ---------------- */
+V.posts = () => {
+  const list = S.posts.filter((p) => !p.archived);
+  $("#view").innerHTML = `<div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Bài viết</h2><button class="btn p" id="addP">+ Bài mới</button></div>
+  <div class="card tw"><table><thead><tr><th>Bài</th><th>Câu mở đầu</th><th>Lịch</th><th></th></tr></thead><tbody>
+  ${list.map((p) => { const sl = S.slots.filter((s) => s.post_id === p.id), done = sl.filter((s) => ["posted", "pending_review"].includes(s.status)).length;
+    return `<tr><td><b>${esc(p.title || "(chưa đặt tên)")}</b><div class="sm mute">${esc((p.body || "").slice(0, 120))}${(p.body || "").length > 120 ? "…" : ""}</div></td>
+    <td>${(p.openers || []).length}</td><td>${done}/${sl.length} đã đăng</td>
+    <td class="row" style="justify-content:flex-end"><button class="btn s p" data-sch="${p.id}">Xếp lịch</button><button class="btn s" data-ep="${p.id}">Sửa</button></td></tr>`; }).join("") || '<tr><td colspan="4" class="mute">Chưa có bài.</td></tr>'}
+  </tbody></table></div>`;
+  $("#addP").onclick = () => editPost();
+  $$("[data-ep]").forEach((b) => b.onclick = () => editPost(postBy(b.dataset.ep)));
+  $$("[data-sch]").forEach((b) => b.onclick = () => schedulePost(postBy(b.dataset.sch)));
+};
+async function editPost(p) {
+  const o = await form(p ? "Sửa bài" : "Bài mới", [
+    { k: "title", l: "Tên bài (chỉ để quản lý)", req: 1, full: 1 },
+    { k: "openers", l: "Câu mở đầu — mỗi dòng 1 câu, các group sẽ dùng xoay vòng để bài không trùng hệt nhau", t: "area", rows: 4, ph: "Cả nhà ơi, …\nMọi người cho mình hỏi …\nChia sẻ với các bạn …" },
+    { k: "body", l: "Nội dung chính", t: "area", rows: 8 },
+    { k: "images", l: "Link ảnh (mỗi dòng 1 link) — khi bấm Mở & copy sẽ mở sẵn ảnh để kéo vào bài", t: "area", rows: 2 }],
+    p ? Object.assign({}, p, { openers: (p.openers || []).join("\n"), images: (p.images || []).join("\n") }) : {}, { del: !!p });
+  if (!o) return;
+  if (o.__del) { await q(sb.from("posts").update({ archived: true }).eq("id", p.id)); await q(sb.from("slots").update({ status: "skipped", note: "Bài đã xoá" }).eq("post_id", p.id).in("status", ["planned", "approved"])); return refresh(); }
+  const row = { title: o.title, body: o.body, openers: o.openers.split("\n").map((x) => x.trim()).filter(Boolean), images: o.images.split("\n").map((x) => x.trim()).filter(Boolean) };
+  if (p) await q(sb.from("posts").update(row).eq("id", p.id)); else await q(sb.from("posts").insert(Object.assign(row, { created_by: S.me.email })));
+  toast("Đã lưu"); refresh();
+}
+async function schedulePost(p) {
+  const act = S.groups.filter((g) => g.active && accBy(g.account_id).active);
+  const used = new Set(S.slots.filter((s) => s.post_id === p.id && s.status !== "skipped").map((s) => s.group_id));
+  const accs = S.accounts.filter((a) => a.active);
+  const html = `<p class="sm mute">Rule: tối đa ${S.rule.maxPerDay} group/ngày/tài khoản · cách nhau ${S.rule.gapMin}–${S.rule.gapMax} phút · ${S.rule.startHour}h–${S.rule.endHour}h · cùng group cách ≥ ${S.rule.sameGroupDays} ngày.</p>
+    <div class="row" style="margin-bottom:6px"><select id="pkAcc" style="max-width:240px"><option value="">Tất cả tài khoản</option>${accs.map((a) => `<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select>
+    <input id="pkQ" placeholder="Lọc tên / tag…" style="max-width:200px"><button type="button" class="btn s" id="pkAll">Chọn tất cả đang hiện</button></div>
+    <div class="picks" id="picks">${act.map((g) => `<label class="pick" data-acc="${g.account_id}" data-q="${esc((g.name + " " + g.tags + " " + g.url).toLowerCase())}"><input type="checkbox" value="${g.id}" ${used.has(g.id) ? "disabled" : ""}>
+      <span class="grow">${esc(g.name || g.url)} <span class="sm mute">· ${esc(accBy(g.account_id).name)}${g.tags ? " · " + esc(g.tags) : ""}${used.has(g.id) ? " · đã có lịch bài này" : ""}</span></span></label>`).join("") || '<span class="mute">Chưa có group — thêm ở tab Tài khoản & Group.</span>'}</div>`;
+  const o = await form("Xếp lịch: " + (p.title || ""), [{ k: "start", l: "Bắt đầu từ ngày", t: "date", def: today() }], {}, {
+    html, ok: "Xem trước lịch",
+    read: (f) => ({ ids: $$("#picks input:checked", f).map((x) => x.value) }),
+    after: (f) => { const flt = () => { const a = $("#pkAcc", f).value, t = $("#pkQ", f).value.toLowerCase(); $$(".pick", f).forEach((l) => l.classList.toggle("hide", (a && l.dataset.acc !== a) || (t && !l.dataset.q.includes(t)))); };
+      $("#pkAcc", f).onchange = flt; $("#pkQ", f).oninput = flt; $("#pkAll", f).onclick = () => $$(".pick:not(.hide) input:not(:disabled)", f).forEach((x) => x.checked = true); } });
+  if (!o) return; if (!o.ids.length) return toast("Chưa chọn group");
+  const r = DGSched.plan(S.rule, o.ids.map(grpBy), accMap(), S.slots, { startDate: o.start, openers: (p.openers || []).length || 1 });
+  const ok = await form("Xem trước lịch", [], {}, { ok: `Lưu ${r.slots.length} lượt`, html: `<div class="tw"><table><thead><tr><th>Ngày</th><th>Giờ</th><th>Tài khoản</th><th>Group</th><th>Mở đầu</th></tr></thead><tbody>
+    ${r.slots.map((s) => `<tr><td>${vnDate(DGSched.dayKey(Date.parse(s.at)))}</td><td>${vnTime(s.at)}</td><td>${esc(accBy(s.account_id).name)}</td><td>${esc(grpBy(s.group_id).name || grpBy(s.group_id).url)}</td><td class="sm">${esc(((p.openers || [])[s.opener] || "—").slice(0, 40))}</td></tr>`).join("")}</tbody></table></div>
+    ${r.unplaced.length ? `<p style="color:var(--warn)">${r.unplaced.length} group không xếp được trong 60 ngày tới.</p>` : ""}` });
+  if (!ok) return;
+  await q(sb.from("slots").insert(r.slots.map((s) => Object.assign(s, { post_id: p.id, status: "planned" }))));
+  toast("Đã xếp lịch " + r.slots.length + " lượt"); refresh();
+}
+
+/* ---------------- TÀI KHOẢN & GROUP ---------------- */
+V.groups = () => {
+  $("#view").innerHTML = `<div class="row" style="margin-bottom:12px"><h2 class="grow" style="margin:0">Tài khoản Facebook & Group</h2><button class="btn p" id="addA">+ Tài khoản FB</button></div>
+  ${S.accounts.map((a) => { const gs = S.groups.filter((g) => g.account_id === a.id);
+    return `<div class="card" style="margin-bottom:12px"><div class="row"><b class="grow">${esc(a.name)} ${a.active ? "" : '<span class="tag bad">Tạm dừng</span>'}</b>
+      <span class="tag ${a.mode === "claude" ? "pri" : ""}">${a.mode === "claude" ? "Claude đăng hộ" : "Tự đăng"}</span>
+      <span class="sm mute">Profile Chrome: ${esc(a.chrome_profile || "—")}</span><button class="btn s" data-ea="${a.id}">Sửa</button><button class="btn s" data-ag="${a.id}">+ Group</button><button class="btn s" data-bulk="${a.id}">+ Dán nhiều link</button></div>
+      <div class="tw"><table><tbody>${gs.map((g) => `<tr><td><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.name || g.url)}</a> ${g.active ? "" : '<span class="tag">tắt</span>'}<div class="sm mute">${esc(g.tags)}</div></td>
+        <td class="sm">${g.kind === "own" ? "Group mình" : "Group người khác"}</td><td class="sm mute">${g.last_posted_at ? "Đăng gần nhất " + new Date(g.last_posted_at).toLocaleDateString("vi-VN") : "Chưa đăng"}</td>
+        <td style="text-align:right"><button class="btn s" data-eg="${g.id}">Sửa</button></td></tr>`).join("") || '<tr><td class="mute">Chưa có group</td></tr>'}</tbody></table></div></div>`; }).join("") || '<div class="card mute">Thêm tài khoản Facebook đầu tiên (mỗi tài khoản gắn với 1 profile Chrome đã đăng nhập Facebook sẵn).</div>'}`;
+  $("#addA").onclick = () => editAcc();
+  $$("[data-ea]").forEach((b) => b.onclick = () => editAcc(accBy(b.dataset.ea)));
+  $$("[data-ag]").forEach((b) => b.onclick = () => editGroup(null, b.dataset.ag));
+  $$("[data-eg]").forEach((b) => b.onclick = () => editGroup(grpBy(b.dataset.eg)));
+  $$("[data-bulk]").forEach((b) => b.onclick = () => bulkGroups(b.dataset.bulk));
+};
+async function editAcc(a) {
+  const o = await form(a ? "Sửa tài khoản" : "Tài khoản Facebook mới", [
+    { k: "name", l: "Tên gọi", req: 1, ph: "VD: FB Quyền Anh" }, { k: "chrome_profile", l: "Tên profile Chrome", ph: "Đúng tên profile trong Chrome", hint: "Profile này đã đăng nhập Facebook sẵn" },
+    { k: "mode", l: "Cách đăng", t: "sel", opts: [["manual", "Tự đăng (bấm Mở & copy)"], ["claude", "Claude in Chrome đăng hộ"]], def: "manual" },
+    { k: "max_per_day", l: "Tối đa group/ngày (trống = theo rule chung)", t: "number" },
+    { k: "active", l: "Trạng thái", t: "sel", opts: [["true", "Đang dùng"], ["false", "Tạm dừng"]], def: "true" }, { k: "note", l: "Ghi chú", full: 1 }],
+    a ? Object.assign({}, a, { active: String(a.active) }) : {}, { del: !!a });
+  if (!o) return;
+  if (o.__del) { if (!confirm("Xoá tài khoản sẽ xoá luôn group và lịch của nó. Chắc chắn?")) return; await q(sb.from("accounts").delete().eq("id", a.id)); return refresh(); }
+  o.active = o.active !== "false";
+  if (a) await q(sb.from("accounts").update(o).eq("id", a.id)); else await q(sb.from("accounts").insert(o)); toast("Đã lưu"); refresh();
+}
+async function editGroup(g, accId) {
+  const o = await form(g ? "Sửa group" : "Group mới", [
+    { k: "url", l: "Link group", req: 1, full: 1, ph: "https://www.facebook.com/groups/..." }, { k: "name", l: "Tên group" },
+    { k: "kind", l: "Loại", t: "sel", opts: [["others", "Group người khác"], ["own", "Group mình làm admin"]], def: "others" },
+    { k: "tags", l: "Tag (để lọc khi xếp lịch)", ph: "gia dụng, HCM" }, { k: "active", l: "Trạng thái", t: "sel", opts: [["true", "Đang đăng"], ["false", "Tắt"]], def: "true" },
+    { k: "note", l: "Ghi chú (luật group…)", t: "area", rows: 2 }], g ? Object.assign({}, g, { active: String(g.active) }) : {}, { del: !!g });
+  if (!o) return;
+  if (o.__del) { await q(sb.from("groups").delete().eq("id", g.id)); return refresh(); }
+  o.active = o.active !== "false"; o.url = o.url.trim();
+  if (g) await q(sb.from("groups").update(o).eq("id", g.id)); else await q(sb.from("groups").insert(Object.assign(o, { account_id: accId }))); toast("Đã lưu"); refresh();
+}
+async function bulkGroups(accId) {
+  const o = await form("Dán nhiều group", [{ k: "lines", l: "Mỗi dòng: link group, hoặc  link | tên group", t: "area", rows: 10 },
+    { k: "kind", l: "Loại", t: "sel", opts: [["others", "Group người khác"], ["own", "Group mình làm admin"]] }, { k: "tags", l: "Tag" }]);
+  if (!o) return;
+  const rows = o.lines.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => /facebook\.com|fb\.com/.test(x[0] || ""))
+    .map(([url, name]) => ({ account_id: accId, url, name: name || "", kind: o.kind, tags: o.tags }));
+  if (!rows.length) return toast("Không thấy link group hợp lệ");
+  await q(sb.from("groups").upsert(rows, { onConflict: "account_id,url", ignoreDuplicates: true })); toast("Đã thêm " + rows.length + " group"); refresh();
+}
+
+/* ---------------- CÀI ĐẶT ---------------- */
+V.set = () => {
+  const r = S.rule;
+  $("#view").innerHTML = `<h2>Cài đặt</h2>
+  <div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Rule giãn cách</h3>
+   <div class="fg"><label>Tối đa group / ngày / tài khoản<input id="r_max" type="number" value="${r.maxPerDay}"></label>
+   <label>Khung giờ (giờ VN)<span class="row"><input id="r_sh" type="number" value="${r.startHour}" style="width:80px"> – <input id="r_eh" type="number" value="${r.endHour}" style="width:80px"></span></label>
+   <label>Cách nhau (phút, ngẫu nhiên)<span class="row"><input id="r_g1" type="number" value="${r.gapMin}" style="width:80px"> – <input id="r_g2" type="number" value="${r.gapMax}" style="width:80px"></span></label>
+   <label>Cùng 1 group cách ít nhất (ngày)<input id="r_sd" type="number" value="${r.sameGroupDays}"></label></div>
+   ${S.me.admin ? '<div class="row" style="margin-top:10px;justify-content:flex-end"><button class="btn p" id="saveRule">Lưu rule</button></div>' : '<p class="sm mute">Chỉ admin sửa rule.</p>'}
+   <p class="sm mute">Rule chỉ áp cho lịch xếp sau khi lưu; lịch đã xếp giữ nguyên.</p></div>
+  ${S.me.admin ? `<div class="card" style="margin-bottom:12px"><div class="row"><h3 class="grow" style="margin:0">Thành viên</h3><button class="btn s" id="addM">+ Thành viên</button></div>
+   <table><tbody>${S.members.map((m) => `<tr><td>${esc(m.name)}<div class="sm mute">${esc(m.email)}</div></td><td>${m.role === "admin" ? "Admin" : "Nhân viên"}</td><td>${m.active ? "" : '<span class="tag bad">Khoá</span>'}</td><td style="text-align:right"><button class="btn s" data-em="${esc(m.email)}">Sửa</button></td></tr>`).join("")}</tbody></table></div>
+  <div class="card"><h3 style="margin-top:0">Claude đăng hộ</h3>
+   <p class="sm">Tài khoản đặt chế độ <b>Claude in Chrome đăng hộ</b> sẽ do Claude đăng theo lịch, mỗi sáng bạn duyệt danh sách 1 lần trong chat. Dùng được với bất kỳ tài khoản Claude nào: làm theo hướng dẫn trong <a href="https://github.com/quyenanh2022/dang-group/blob/main/HUONG-DAN.md" target="_blank" rel="noopener">HUONG-DAN.md</a>.</p>
+   <div class="row"><button class="btn s" id="showSecret">Hiện mã runner</button><code id="secret" class="sm"></code></div>
+   <p class="sm mute">Mã runner cho phép đọc hàng chờ và đánh dấu đã đăng. Chỉ dán vào Claude của bạn, không gửi ai.</p></div>` : ""}`;
+  if ($("#saveRule")) $("#saveRule").onclick = async () => {
+    const n = (id) => Number($(id).value), rule = Object.assign({}, r, { maxPerDay: n("#r_max"), startHour: n("#r_sh"), endHour: n("#r_eh"), gapMin: n("#r_g1"), gapMax: n("#r_g2"), sameGroupDays: n("#r_sd") });
+    if (rule.gapMax < rule.gapMin || rule.endHour <= rule.startHour) return toast("Rule không hợp lệ");
+    await q(sb.from("settings").update({ rule }).eq("id", 1)); toast("Đã lưu rule"); refresh(); };
+  if ($("#addM")) $("#addM").onclick = () => editMember();
+  $$("[data-em]").forEach((b) => b.onclick = () => editMember(S.members.find((m) => m.email === b.dataset.em)));
+  if ($("#showSecret")) $("#showSecret").onclick = async () => { $("#secret").textContent = await q(sb.rpc("runner_secret")) || "(không có quyền)"; };
+};
+async function editMember(m) {
+  const o = await form(m ? "Sửa thành viên" : "Thêm thành viên", [{ k: "name", l: "Họ tên", req: 1 }, { k: "email", l: "Gmail", t: "email", req: 1 },
+    { k: "role", l: "Quyền", t: "sel", opts: [["staff", "Nhân viên"], ["admin", "Admin"]], def: "staff" }, { k: "active", l: "Trạng thái", t: "sel", opts: [["true", "Đang dùng"], ["false", "Khoá"]], def: "true" }],
+    m ? Object.assign({}, m, { active: String(m.active) }) : {}, { del: !!m && m.email !== S.me.email });
+  if (!o) return;
+  if (o.__del) { await q(sb.from("members").delete().eq("email", m.email)); return refresh(); }
+  o.email = o.email.trim().toLowerCase(); o.active = o.active !== "false";
+  if (m) await q(sb.from("members").update(o).eq("email", m.email)); else await q(sb.from("members").insert(o)); toast("Đã lưu"); refresh();
+}
+
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (S.me && t && t !== S.tab) go(t); });
+if (C.SUPABASE_URL.includes("YOUR-PROJECT")) gate("Chưa cấu hình Supabase — sửa file <code>config.js</code>.", false);
+else boot().catch((e) => gate("Không tải được: " + esc(e.message || e), true));
+</script>
+</body>
+</html>
