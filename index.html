@@ -103,7 +103,7 @@ async function boot() {
   if (!me || !me.member) return gate(`Gmail <b>${esc(session.user.email)}</b> chưa được cấp quyền. Nhờ admin thêm ở Cài đặt → Thành viên.`, true);
   S.me = me; $("#gate").classList.add("hide"); $("#app").classList.remove("hide");
   $("#meName").textContent = (me.name || me.email) + (me.admin ? " · Admin" : "");
-  await loadAll(); go(location.hash.slice(1) || "today");
+  await loadAll(); go(location.hash.slice(1) || (S.accounts.length ? "today" : "help"));
 }
 async function loadAll() {
   const from = new Date(Date.now() - 30 * 86400e3).toISOString();
@@ -116,7 +116,7 @@ async function loadAll() {
 }
 
 /* ---------------- điều hướng ---------------- */
-const TABS = [["today", "Hôm nay"], ["plan", "Lịch"], ["posts", "Bài viết"], ["groups", "Tài khoản & Group"], ["set", "Cài đặt"]];
+const TABS = [["today", "Hôm nay"], ["plan", "Lịch"], ["posts", "Bài viết"], ["groups", "Tài khoản & Group"], ["set", "Cài đặt"], ["help", "Hướng dẫn"]];
 function go(t) { if (!TABS.some((x) => x[0] === t)) t = "today"; S.tab = t; location.hash = t;
   $("#nav").innerHTML = TABS.map(([k, v]) => `<button data-t="${k}" class="${k === t ? "on" : ""}">${v}</button>`).join(""); V[t](); }
 $("#nav").onclick = (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.t); };
@@ -182,14 +182,15 @@ V.today = () => {
   const d = today(), list = S.slots.filter((s) => DGSched.dayKey(Date.parse(s.at)) === d);
   const cnt = (f) => list.filter(f).length, late = list.filter((s) => ["planned", "approved"].includes(s.status) && Date.parse(s.at) < Date.now());
   const fails = S.slots.filter((s) => s.status === "failed" || ((s.status === "planned" || s.status === "approved") && DGSched.dayKey(Date.parse(s.at)) < d));
-  $("#view").innerHTML = `<div class="kpis">
+  const steps = setupSteps(), left = steps.filter((x) => !x.done).length;
+  $("#view").innerHTML = `${left ? `<div class="card" style="margin-bottom:14px;border-color:var(--pri)"><div class="row"><b class="grow">Bắt đầu: còn ${left}/${steps.length} bước</b><button class="btn s p" id="goHelp">Xem hướng dẫn từng bước</button></div></div>` : ""}<div class="kpis">
     <div class="card kpi"><div class="mute sm">Hôm nay</div><div class="v">${list.length}</div><div class="sm mute">lượt đăng</div></div>
     <div class="card kpi"><div class="mute sm">Đã đăng</div><div class="v" style="color:var(--ok)">${cnt((s) => s.status === "posted" || s.status === "pending_review")}</div></div>
     <div class="card kpi"><div class="mute sm">Đến giờ chưa đăng</div><div class="v" style="color:${late.length ? "var(--warn)" : ""}">${late.length}</div></div>
     <div class="card kpi"><div class="mute sm">Lỗi / sót</div><div class="v" style="color:${fails.length ? "var(--bad)" : ""}">${fails.length}</div>${fails.length ? '<button class="btn s" id="resched" style="margin-top:4px">Dời sang lịch mới</button>' : ""}</div></div>
   <div class="card"><div class="row"><h2 class="grow" style="margin:0">Hôm nay · ${vnDate(d)}</h2><button class="btn s" id="rel">↻ Tải lại</button></div>
   ${list.length ? list.map((s) => slotRow(s)).join("") : '<p class="mute">Hôm nay chưa có lượt đăng. Vào <b>Bài viết</b> → <b>Xếp lịch</b>.</p>'}</div>`;
-  bindSlots($("#view")); $("#rel").onclick = refresh; if ($("#resched")) $("#resched").onclick = () => reschedule(fails);
+  bindSlots($("#view")); $("#rel").onclick = refresh; if ($("#goHelp")) $("#goHelp").onclick = () => go("help"); if ($("#resched")) $("#resched").onclick = () => reschedule(fails);
 };
 async function reschedule(list) {
   if (!confirm(`Xếp lại ${list.length} lượt bị lỗi/sót vào lịch trống gần nhất theo rule?`)) return;
@@ -351,6 +352,46 @@ async function editMember(m) {
   o.email = o.email.trim().toLowerCase(); o.active = o.active !== "false";
   if (m) await q(sb.from("members").update(o).eq("email", m.email)); else await q(sb.from("members").insert(o)); toast("Đã lưu"); refresh();
 }
+
+
+/* ---------------- HƯỚNG DẪN ---------------- */
+function setupSteps() {
+  const claudeAcc = S.accounts.some((a) => a.mode === "claude");
+  return [
+    { t: "Thêm tài khoản Facebook", d: "Mỗi tài khoản gắn với 1 profile Chrome đã đăng nhập sẵn Facebook. Tên profile phải trùng tên trong Chrome.", done: S.accounts.length > 0, tab: "groups", btn: "Mở Tài khoản & Group" },
+    { t: "Thêm group", d: "Bấm + Dán nhiều link, mỗi dòng: link group hoặc  link | tên group. Gắn tag để lọc khi xếp lịch.", done: S.groups.length > 0, tab: "groups", btn: "Thêm group" },
+    { t: "Viết bài đầu tiên", d: "2–4 câu mở đầu khác nhau (mỗi dòng 1 câu) + nội dung chính + link ảnh.", done: S.posts.some((p) => !p.archived), tab: "posts", btn: "Mở Bài viết" },
+    { t: "Xếp lịch", d: "Bài viết → Xếp lịch → chọn group → Xem trước → Lưu. Tool tự rải giờ theo rule giãn cách.", done: S.slots.length > 0, tab: "posts", btn: "Xếp lịch" },
+    { t: "Đăng lượt đầu tiên", d: claudeAcc ? "Tài khoản Claude đăng hộ: nhắn Claude \"tạo lịch sáng\" để cài lịch chạy mỗi sáng. Tài khoản tự đăng: bấm Mở & copy → dán → Đăng → Đã đăng." : "Hôm nay → Mở & copy → dán (⌘V) → Đăng trên Facebook → quay lại bấm Đã đăng.", done: S.slots.some((x) => ["posted", "pending_review"].includes(x.status)), tab: "today", btn: "Mở Hôm nay" },
+  ];
+}
+V.help = () => {
+  const steps = setupSteps(), r = S.rule;
+  $("#view").innerHTML = `<h2>Hướng dẫn</h2>
+  <div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Bắt đầu (${steps.filter((x) => x.done).length}/${steps.length})</h3>
+   ${steps.map((x, i) => `<div class="slot"><div class="t">${x.done ? '<span class="tag ok">✓</span>' : i + 1}</div><div class="b"><b style="${x.done ? "opacity:.6" : ""}">${esc(x.t)}</b><div class="sm mute">${esc(x.d)}</div></div>
+     <div class="acts">${x.done ? "" : `<button class="btn s p" data-go="${x.tab}">${esc(x.btn)}</button>`}</div></div>`).join("")}</div>
+  <div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Quy trình hằng ngày</h3>
+   <p><b>Tài khoản "Tự đăng"</b></p><ol>
+    <li>Mở tab <b>Hôm nay</b>. Đến giờ bấm <b>Mở &amp; copy</b>: Chrome mở đúng profile và group, nội dung đã copy sẵn, ảnh mở ở tab mới.</li>
+    <li>Trên Facebook: bấm ô <i>Bạn viết gì đi…</i> → dán (⌘V) → kéo ảnh vào → <b>Đăng</b>.</li>
+    <li>Quay lại bấm <b>Đã đăng</b>, hoặc <b>Chờ duyệt</b> nếu Facebook báo chờ quản trị viên. Không đăng được → <b>⋯</b> → Lỗi + ghi lý do.</li></ol>
+   <p><b>Tài khoản "Claude đăng hộ"</b></p><ol>
+    <li>Khoảng 7h40 Claude gửi danh sách hôm nay lên điện thoại.</li>
+    <li>Mở phiên đó, trả lời <b>ok</b> (hoặc "bỏ dòng 3"). Chưa có "ok" thì Claude không đăng.</li>
+    <li>Claude tự đăng đúng giờ, đánh dấu kết quả; gặp checkpoint/CAPTCHA/cảnh báo thì dừng cả ngày và báo bạn.</li></ol>
+   <p><b>Cuối ngày</b>: ô <b>Lỗi / sót</b> trên Hôm nay có số → bấm <b>Dời sang lịch mới</b>.</p></div>
+  <div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Rule đang áp dụng</h3>
+   <p>Tối đa <b>${r.maxPerDay}</b> group/ngày/tài khoản · cách nhau <b>${r.gapMin}–${r.gapMax} phút</b> · <b>${r.startHour}h–${r.endHour}h</b> · cùng group cách ≥ <b>${r.sameGroupDays} ngày</b> · câu mở đầu xoay vòng. Đổi ở <b>Cài đặt</b> (Admin).</p></div>
+  <div class="card"><h3 style="margin-top:0">Gặp sự cố</h3><div class="tw"><table><tbody>
+   <tr><td><b>Lỗi "missing OAuth secret"</b></td><td>Dùng nút xanh "Đăng nhập bằng Google"; nút "Cách khác" cần admin dán Client Secret vào Supabase.</td></tr>
+   <tr><td><b>Nút Google không hiện</b></td><td>Mở bằng Chrome, đợi 5–10 phút rồi thử lại.</td></tr>
+   <tr><td><b>Mở sai tài khoản FB</b></td><td>Tên profile Chrome trong tool phải trùng tên trong Chrome; trình mở profile trên Mac phải đang chạy.</td></tr>
+   <tr><td><b>Checkpoint / bị chặn / cảnh báo spam</b></td><td>Tạm dừng tài khoản đó 2–3 ngày; chạy lại thì hạ số group/ngày. Tài khoản mới: 3–4 group/ngày.</td></tr>
+   <tr><td><b>Bài hay bị xoá ở 1 group</b></td><td>Đọc luật group, ghi vào Ghi chú; tắt group nếu không cho bán hàng.</td></tr>
+   </tbody></table></div><p class="sm mute">Tài liệu đầy đủ: <a href="https://claude.ai/artifact/P3QSm7J2kbjzR9e2ytJFeN" target="_blank" rel="noopener">Đăng Group – Hướng dẫn &amp; quy trình</a> · đổi tài khoản Claude/Supabase: <a href="https://github.com/quyenanh2022/dang-group/blob/main/HUONG-DAN.md" target="_blank" rel="noopener">HUONG-DAN.md</a></p></div>`;
+  $$("[data-go]").forEach((b) => b.onclick = () => go(b.dataset.go));
+};
 
 window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (S.me && t && t !== S.tab) go(t); });
 if (C.SUPABASE_URL.includes("YOUR-PROJECT")) gate("Chưa cấu hình Supabase — sửa file <code>config.js</code>.", false);
