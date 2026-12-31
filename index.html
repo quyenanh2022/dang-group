@@ -254,17 +254,22 @@ async function schedulePost(p) {
     <input id="pkQ" placeholder="Lọc tên / tag…" style="max-width:200px"><button type="button" class="btn s" id="pkAll">Chọn tất cả đang hiện</button></div>
     <div class="picks" id="picks">${act.map((g) => `<label class="pick" data-acc="${g.account_id}" data-q="${esc((g.name + " " + g.tags + " " + g.url).toLowerCase())}"><input type="checkbox" value="${g.id}" ${used.has(g.id) ? "disabled" : ""}>
       <span class="grow">${esc(g.name || g.url)} <span class="sm mute">· ${esc(accBy(g.account_id).name)}${g.tags ? " · " + esc(g.tags) : ""}${used.has(g.id) ? " · đã có lịch bài này" : ""}</span></span></label>`).join("") || '<span class="mute">Chưa có group — thêm ở tab Tài khoản & Group.</span>'}</div>`;
-  const o = await form("Xếp lịch: " + (p.title || ""), [{ k: "start", l: "Bắt đầu từ ngày", t: "date", def: today() }], {}, {
+  const o = await form("Xếp lịch: " + (p.title || ""), [{ k: "start", l: "Bắt đầu từ ngày", t: "date", def: today() },
+    { k: "time", l: "Giờ đăng lượt đầu (để trống = tự rải)", t: "time", hint: "Các lượt sau tự cách nhau theo rule; sửa từng lượt bằng nút ⋯" }], {}, {
     html, ok: "Xem trước lịch",
     read: (f) => ({ ids: $$("#picks input:checked", f).map((x) => x.value) }),
     after: (f) => { const flt = () => { const a = $("#pkAcc", f).value, t = $("#pkQ", f).value.toLowerCase(); $$(".pick", f).forEach((l) => l.classList.toggle("hide", (a && l.dataset.acc !== a) || (t && !l.dataset.q.includes(t)))); };
       $("#pkAcc", f).onchange = flt; $("#pkQ", f).oninput = flt; $("#pkAll", f).onclick = () => $$(".pick:not(.hide) input:not(:disabled)", f).forEach((x) => x.checked = true); } });
   if (!o) return; if (!o.ids.length) return toast("Chưa chọn group");
-  const r = DGSched.plan(S.rule, o.ids.map(grpBy), accMap(), S.slots, { startDate: o.start, openers: (p.openers || []).length || 1 });
-  const ok = await form("Xem trước lịch", [], {}, { ok: `Lưu ${r.slots.length} lượt`, html: `<div class="tw"><table><thead><tr><th>Ngày</th><th>Giờ</th><th>Tài khoản</th><th>Group</th><th>Mở đầu</th></tr></thead><tbody>
-    ${r.slots.map((s) => `<tr><td>${vnDate(DGSched.dayKey(Date.parse(s.at)))}</td><td>${vnTime(s.at)}</td><td>${esc(accBy(s.account_id).name)}</td><td>${esc(grpBy(s.group_id).name || grpBy(s.group_id).url)}</td><td class="sm">${esc(((p.openers || [])[s.opener] || "—").slice(0, 40))}</td></tr>`).join("")}</tbody></table></div>
+  const r = DGSched.plan(S.rule, o.ids.map(grpBy), accMap(), S.slots, { startDate: o.start, startTime: o.time || "", openers: (p.openers || []).length || 1 });
+  const ok = await form("Xem trước lịch", [], {}, { ok: `Lưu ${r.slots.length} lượt`,
+    read: (f) => ({ times: $$("[data-pv]", f).map((x) => x.value) }), html: `<div class="tw"><table><thead><tr><th>Ngày</th><th>Giờ</th><th>Tài khoản</th><th>Group</th><th>Mở đầu</th></tr></thead><tbody>
+    ${r.slots.map((s, i) => `<tr><td>${vnDate(DGSched.dayKey(Date.parse(s.at)))}</td><td><input type="time" data-pv="${i}" value="${vnTime(s.at)}" style="width:110px;padding:4px 6px"></td><td>${esc(accBy(s.account_id).name)}</td><td>${esc(grpBy(s.group_id).name || grpBy(s.group_id).url)}</td><td class="sm">${esc(((p.openers || [])[s.opener] || "—").slice(0, 40))}</td></tr>`).join("")}</tbody></table></div>
     ${r.unplaced.length ? `<p style="color:var(--warn)">${r.unplaced.length} group không xếp được trong 60 ngày tới.</p>` : ""}` });
   if (!ok) return;
+  (ok.times || []).forEach((v, i) => { if (!v || v === vnTime(r.slots[i].at)) return; const k = DGSched.dayKey(Date.parse(r.slots[i].at)); r.slots[i].at = new Date(Date.parse(k + "T" + v + ":00Z") - TZ).toISOString(); });
+  const warn = DGSched.check(S.rule, S.slots.concat(r.slots));
+  if (warn.length && !confirm("Giờ bạn sửa đang trái rule (" + warn[0] + "). Vẫn lưu?")) return;
   await q(sb.from("slots").insert(r.slots.map((s) => Object.assign(s, { post_id: p.id, status: "planned" }))));
   toast("Đã xếp lịch " + r.slots.length + " lượt"); refresh();
 }

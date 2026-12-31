@@ -44,9 +44,12 @@
         const list = ((byAcc[acc] || {})[day] || []).slice().sort((a, b) => a - b);
         if (list.length >= cap) continue;
         const open = dayStart(day) + r.startHour * 3600e3, close = dayStart(day) + r.endHour * 3600e3;
-        const earliest = Math.max(open, now + 10 * MIN);
+        let earliest = Math.max(open, now + 10 * MIN);
+        // giờ người dùng chọn cho ngày bắt đầu: lượt đầu tiên đúng giờ đó, các lượt sau giãn theo rule
+        const pick = d === 0 && opts.startTime && /^\d\d:\d\d$/.test(opts.startTime) ? dayStart(day) + (+opts.startTime.slice(0, 2) * 60 + +opts.startTime.slice(3)) * MIN : null;
+        if (pick != null) earliest = Math.max(earliest, pick);
         const gap = () => (r.gapMin + rand() * (r.gapMax - r.gapMin)) * MIN;
-        let t = list.length ? list[list.length - 1] + gap() : earliest + rand() * 30 * MIN;
+        let t = list.length ? Math.max(list[list.length - 1] + gap(), earliest) : (pick != null && pick >= earliest ? pick : earliest + rand() * 30 * MIN);
         if (t < earliest) t = earliest + rand() * 10 * MIN;
         // không được sát bất kỳ bài nào khác của tài khoản này hôm đó
         const clash = (x) => list.some((y) => Math.abs(y - x) < r.gapMin * MIN);
